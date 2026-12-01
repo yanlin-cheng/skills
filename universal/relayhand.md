@@ -35,6 +35,9 @@ Section titles follow the conversation language; shown here in English:
 ## Pitfalls (do not repeat)
 <failed attempts and why they failed; debugging conclusions as symptom → root cause → fix>
 
+## Done criteria (contract) 完成标准（合同）
+<optional — only for one-off tasks with checkable endpoints. One criterion per line, each naming the evidence that settles it (command output, test count, timing, screenshot path, commit hash). Adjective-free — "体验优化好" is not a criterion. The next session pastes this table into its kickoff prompt so it cannot claim done verbally>
+
 ## Next
 <immediately executable actions, in order, concrete enough to run as-is>
 
@@ -55,6 +58,7 @@ Edited: <extracted from the conversation, real paths; uncommitted working-tree c
 8. File lists must be extracted from the conversation — never invented from memory
 9. Redact: API keys, passwords, and personal information must not be written
 10. Existing artifacts (plan docs, commits, issues): reference by path or link, never copy content
+11. Contract lines must be independently pass/fail-able by a third party: state the acceptance bar (e.g. "全量 jest 绿且既有基线断言组不退化"、"缓存全命中后 ≤2s 出报"), never the intent. No contract-worthy task → drop the whole section
 
 **User's task for the next leg** (omit for a general summary):
 <fill in what the next leg should do here>
@@ -73,7 +77,7 @@ You are taking over a relayed task. Below is the handoff note from the previous 
 
 ## Night-run handoff (optional add-on)
 
-If my message contains "今晚跑" or "夜跑" (night-run), produce the handoff note with these deltas on top of the normal requirements — all ten writing disciplines still apply; without those words, run the normal flow untouched:
+If my message contains "今晚跑" / "夜跑" / "值夜班" / "晚上跑" (night-run), produce the handoff note with these deltas on top of the normal requirements — all writing disciplines still apply; without those words, run the normal flow untouched:
 
 1. **Persistent path instead of a temp file**: save (or tell me exactly where to save) the handoff note as `<project>/docs/relayhand/night-<YYYYMMDD-HHmm>.md`. An unattended runner picks it up hours later; temp directories will not have survived.
 2. **Night-run header** — write it as the FIRST section under the title. Strings marked *verbatim* are contract text: copy exactly, never paraphrase.

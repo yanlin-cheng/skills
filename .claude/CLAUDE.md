@@ -15,6 +15,7 @@
 - md-project-manager 轻拆三件套：核心 SKILL.md ~432 行 + references/ 三件（templates / automation-platforms / migration-and-editors）按需加载；description 中英触发词齐备
 - 本机 ~/.claude/skills/md-project-manager/ 是 junction，指向本仓库——改仓库文件即改日常技能，无需同步
 - 通用 agent 指令走 AGENTS.md（2026-09-22）：根 CLAUDE.md 内容迁入 AGENTS.md（AGENTS.md 开放标准，Codex/Cursor 等可读），CLAUDE.md 只留一行 `@AGENTS.md` 导入；Claude 侧有 CLAUDE.md 就优先读它，故行为不变。不抄 changesets 发版自动化（需 node 依赖，违背零依赖定位）与 .agents/ 目录（Claude Code 明确不读，且决策记录已有本地日志）
+- Step 0 防倒灌条款（2026-12-01 用户拍板）：relayhand 更新检查先判哪侧更新再同步——"项目会话先迭代、市场仓后推送"使本地领先成常态窗口，旧文案"不同即视为上游新"会倒灌覆盖；本地领先则跳过并在报告注一行。仓版与 ~/.claude raw 安装副本须两处同步改写。universal 第 7 行自装检查句有同类"线上即新"假设，本次未列入授权范围，留待后续
 
 ## 坑（勿重蹈）
 
@@ -41,3 +42,10 @@
 - 调研 mattpocock/skills 仓库（.changeset=changesets 发版工具、.agents/=作者自定文档目录、根 AGENTS.md 是一行指针）+ agents.md 标准官网 + Claude Code 官方文档（v2.1.277+ 原生支持 AGENTS.md，有 CLAUDE.md 则只读 CLAUDE.md）
 - 改造：根 CLAUDE.md 内容迁入新建 AGENTS.md，CLAUDE.md 变一行导入指针；参考项目/ 进 .gitignore（第三方仓库仅本地学习，永不入库）
 - 附带发现：mattpocock 的 skills/ 也用 engineering/productivity 分组，支持本仓库 productivity/ 设计
+
+### 2026-12-01 relayhand v1.2.0（合同节 + Goal mode + 夜跑增强 + Step 0 防倒灌）
+- 来源：CCbridge-master 项目会话定稿，方向=本地→上游（本仓追平本地；交接棒 relayhand-20261201-1226.md）。commands/relayhand.md 由 ~/.claude 权威版 cp 逐字覆盖，SHA256 一致核验；原生 /goal 官方文档 code.claude.com/docs/en/goal
+- 命令内容六处：模板合同节+纪律#11；Goal mode 章（单块 /goal 开工、纪律#12、Step 4 goal gate 指针化——/goal 仅消息开头被识别，拼块必失效）；夜跑触发词扩为 今晚跑/夜跑/值夜班/晚上跑 + goal 双触发 delta 5 headless 工人命令（stream-json 防长循环看似卡死）；argument-hint 扩充；分发说明增强层条目补全；Step 0 防倒灌条款（两处同步）
+- universal 仅同步通用核心子集（合同节+#11+触发词扩充；Goal mode/#12/delta5 属 Claude Code 增强层不进；合同节尾句按裁剪先例改指"kickoff prompt"）；README/README-ZH 触发说明双语订正；CHANGELOG 补 1.2.0；两处 version 1.1.0→1.2.0
+- goal.md 撞名教训：短命 ~/.claude/commands/goal.md 已删（原生 /goal 实证存在）；本仓 commands/ 核验无残留
+- 提交/推送：按棒上闸口，commit/push 命令原文交用户手动执行

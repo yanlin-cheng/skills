@@ -29,7 +29,7 @@ You get:
 | | |
 |---|---|
 | **What it solves** | Long conversations get slow, and in-place compaction loses detail — relayhand compresses the conversation into a handoff note + copyable prompt aimed at the *next* session. Paste it into a fresh chat and continue |
-| **How to trigger** | Run `/relayhand` when the conversation gets long; pass a task argument (e.g. `/relayhand refactor the login module`) and the note is tailored to that task; add "今晚跑"/"夜跑" for the night-run variant (persistent baton + sensitive-op whitelist + result-sentinel contract + explicit opt-in enqueue — a normal handoff never auto-enqueues) |
+| **How to trigger** | Run `/relayhand` when the conversation gets long; pass a task argument (e.g. `/relayhand refactor the login module`) and the note is tailored to that task; add "今晚跑"/"夜跑"/"值夜班"/"晚上跑" for the night-run variant (persistent baton + sensitive-op whitelist + result-sentinel contract + explicit opt-in enqueue — a normal handoff never auto-enqueues); add "goal"/"目标" and the kickoff prompt becomes a single /goal block (paste = set goal + auto-verifier + fallback round cap; degrades to a plain prompt on hosts without /goal) |
 | **When to use** | Whenever work must leave the current session — or cross to another AI product |
 
 ### md-project-manager — Markdown Project Management Skill
