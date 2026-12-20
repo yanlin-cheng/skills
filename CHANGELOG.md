@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1 (2026-12-20)
+
+- 队列路径迁移收尾：relayhand.md 夜跑 delta 3、md-project-manager SKILL.md「夜跑结果晨间同步」与其面板模板中的 `~/.cc-connect/night-queue*.json` 全部改为 `~/.orca/bots/bot/data/night-queue*.json`（2026-12-14 夜跑系统迁入 Orca 大总管 bot home，旧路径已废；12-20 实测旧路径仍在误导登记，致当晚棒落错账本，靠人工搬账补救）
+
 ## 1.2.0 (2026-12-01)
 
 - relayhand 模板增可选节「Done criteria (contract) 完成标准（合同）」+ 写作纪律 #11：合同行须第三方可判、写量化门槛、禁形容词，下一会话不得口头声称完成

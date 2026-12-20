@@ -172,7 +172,7 @@ Official mechanics（code.claude.com/docs/en/goal，2026-12 查证）：
 **Whitelist sourcing**: enumerate from the user's approved words in this conversation (typically where the plan was approved during the day). If an approved plan contains sensitive steps but nothing was explicitly enumerated — ask the user in chat NOW, before writing the baton. An empty whitelist is legitimate only after the user confirms there are no sensitive steps tonight.
 
 3. **Queue registration 【cc-connect 增强】**（porters: delete this delta — the queue schema is a public convention, any scheduler + headless CLI can consume it）:
-   - File: `~/.cc-connect/night-queue.json`; UTF-8 **without BOM**; it lives outside every repo and must never be committed; it may mirror the whitelist but no secrets.
+   - File: `~/.orca/bots/bot/data/night-queue.json`（2026-12-14 自 `~/.cc-connect/` 迁入，旧路径已废）; UTF-8 **without BOM**; it lives outside every repo and must never be committed; it may mirror the whitelist but no secrets.
    - File missing → create with exactly five top-level keys: `{"version": 1, "shutdown_armed": false, "armed_date": null, "armed_note": "", "entries": []}`. File exists → read it first, append to `entries`, rewrite the whole file — never clobber other projects' entries.
    - Entry keys, exactly nine, verbatim: `id` / `project` / `work_dir` / `baton_path` / `done_criteria` / `sensitive_whitelist` / `timeout_min` / `status` / `added_at`. Values: `id`, `work_dir`, `done_criteria`, `sensitive_whitelist` mirror the night-run header; `baton_path` = absolute path of the persistent baton; `timeout_min` defaults to 120; `status` = "queued"; `added_at` = ISO 8601 with +08:00.
    - `shutdown_armed` must be a real JSON boolean (`true`/`false`), never a string.
